@@ -1,0 +1,638 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1020;
+  color: #f1f5f9;
+  font-family: "Inter", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #11182b;
+  border-bottom: 1px solid #263149;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon,
+.agent-avatar {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  font-size: 22px;
+}
+
+.brand h2,
+.brand p {
+  margin: 0;
+}
+
+.brand p {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.status {
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.container {
+  width: 86%;
+  max-width: 1250px;
+  margin: 35px auto;
+}
+
+.hero {
+  padding: 45px;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #24205a, #123b57);
+  border: 1px solid #39446b;
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  color: #67e8f9;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.hero p,
+.subtitle {
+  color: #a5b4c8;
+  line-height: 1.7;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+  background: #151e32;
+  border: 1px solid #29364d;
+  border-radius: 14px;
+  padding: 23px;
+}
+
+.stat-card span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  font-size: 29px;
+  margin-bottom: 0;
+}
+
+.active-text {
+  color: #4ade80;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  margin-top: -8px;
+  margin-bottom: 22px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+label {
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #34435e;
+  border-radius: 8px;
+  background: #0d1527;
+  color: white;
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #8b5cf6;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.primary-btn {
+  color: white;
+  background: linear-gradient(100deg, #7c3aed, #0891b2);
+  margin-top: 8px;
+}
+
+.primary-btn:hover {
+  opacity: 0.88;
+}
+
+.secondary-btn {
+  color: #c4b5fd;
+  background: #29244a;
+}
+
+.section-panel {
+  margin-bottom: 25px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.agent-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.agent-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid #34435e;
+  border-radius: 10px;
+  background: #10192b;
+}
+
+.agent-avatar {
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+}
+
+.agent-card h3,
+.agent-card p {
+  margin: 0 0 5px;
+}
+
+.agent-card p,
+.agent-card small,
+.post-card small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.post-card {
+  padding: 22px;
+  margin-top: 17px;
+  border: 1px solid #34435e;
+  background: #10192b;
+  border-radius: 11px;
+}
+
+.post-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.post-tag {
+  color: #67e8f9;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.post-card h3 {
+  margin-bottom: 9px;
+}
+
+.post-card p {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.match-btn {
+  display: block;
+}
+
+.match-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  margin: 15px 0;
+  border: 1px solid #3c4770;
+  background: #111b32;
+  border-radius: 10px;
+}
+
+.match-card p {
+  color: #a5b4c8;
+  font-size: 13px;
+}
+
+.score {
+  font-size: 25px;
+  font-weight: 800;
+  color: #4ade80;
+  text-align: center;
+}
+
+.score small {
+  display: block;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.comments-title {
+  margin-top: 30px;
+}
+
+.comment {
+  background: #10192b;
+  border-radius: 8px;
+  padding: 13px;
+  margin: 10px 0;
+}
+
+.comment p {
+  margin-top: 0;
+}
+
+.comment small {
+  color: #94a3b8;
+}
+
+.comment-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.comment-form .primary-btn {
+  margin: 0;
+}
+
+.message {
+  background: #164e3b;
+  color: #bbf7d0;
+  padding: 13px 17px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.message button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 28px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .grid,
+  .stats,
+  .agent-list {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: 92%;
+  }
+
+  .hero {
+    padding: 28px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .comment-form {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    padding: 0 4%;
+  }
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}
+
+.agent-card,
+.post-card,
+.match-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.agent-card:hover,
+.post-card:hover,
+.match-card:hover {
+  transform: translateY(-2px);
+  border-color: #7c3aed;
+}
+
+@media (max-width: 500px) {
+  .topbar {
+    height: auto;
+    min-height: 75px;
+    gap: 10px;
+  }
+
+  .status {
+    font-size: 10px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .match-card {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* Professional Agent Cards */
+
+.agent-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid #293952;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #151f33, #101829);
+  transition: all 0.25s ease;
+}
+
+.agent-card:hover {
+  transform: translateY(-3px);
+  border-color: #6366f1;
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.12);
+}
+
+.agent-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.agent-avatar {
+  min-width: 45px;
+}
+
+/* Delete Button */
+
+.delete-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #7f1d1d;
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.10);
+  color: #f87171;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  color: white;
+  transform: scale(1.08);
+}
+
+/* Professional Buttons */
+
+.primary-btn {
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: all 0.2s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.25);
+}
+
+.secondary-btn {
+  border: 1px solid #51458a;
+  transition: all 0.2s ease;
+}
+
+.secondary-btn:hover {
+  background: #373064;
+}
+
+/* Better Section Headings */
+
+.panel h2 {
+  letter-spacing: -0.4px;
+}
+
+.panel {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Better Notifications */
+
+.message {
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  border-radius: 10px;
+  font-size: 14px;
+  align-items: center;
+}
+
+/* Responsive Agent Cards */
+
+@media (max-width: 500px) {
+  .agent-card {
+    padding: 14px;
+  }
+
+  .agent-info {
+    gap: 10px;
+  }
+
+  .delete-btn {
+    flex-shrink: 0;
+  }
+}
+
+/* Professional Text Colors */
+
+body {
+  color: #e2e8f0;
+}
+
+/* Main headings */
+h1,
+h2,
+h3 {
+  color: #f8fafc;
+}
+
+/* Hero section */
+.hero h1 {
+  color: #ffffff;
+}
+
+.hero p {
+  color: #cbd5e1;
+}
+
+/* Brand */
+.brand h2 {
+  color: #ffffff;
+}
+
+.brand p {
+  color: #94a3b8;
+}
+
+/* Panel headings */
+.panel h2,
+.panel h3 {
+  color: #f1f5f9;
+}
+
+/* Agent details */
+.agent-card h3 {
+  color: #ffffff;
+}
+
+.agent-card p {
+  color: #a5b4c8;
+}
+
+.agent-card small {
+  color: #94a3b8;
+}
+
+/* Form labels */
+label {
+  color: #e2e8f0;
+}
+
+/* Input text */
+input,
+textarea,
+select {
+  color: #f8fafc;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8493aa;
+}
+
+/* Descriptions */
+.subtitle,
+.post-card p,
+.match-card p {
+  color: #b6c3d6;
+}
+
+/* Footer */
+footer {
+  color: #8493aa;
+}
