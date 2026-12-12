@@ -24,7 +24,9 @@ public class MatchingService {
             "you", "who", "has", "have", "had", "was",
             "were", "will", "can", "interested", "looking",
             "business", "partners", "partner", "opportunity",
-            "in", "on", "at", "to", "of", "is", "a", "an"
+            "in", "on", "at", "to", "of", "is", "a", "an",
+            "we", "they", "them", "these", "those", "about",
+            "through", "using", "provide", "provides"
     );
 
     public MatchingService(
@@ -46,11 +48,17 @@ public class MatchingService {
 
         List<Map<String, Object>> matches = new ArrayList<>();
 
+        if (postWords.isEmpty()) {
+            return matches;
+        }
+
         List<Agent> agents = agentRepository.findAll();
 
         for (Agent agent : agents) {
 
-            if (agent.getId().equals(post.getAuthorAgentId())) {
+            // Do not match the post author with their own post.
+            if (Objects.equals(
+                    agent.getId(), post.getAuthorAgentId())) {
                 continue;
             }
 
@@ -61,26 +69,41 @@ public class MatchingService {
                 continue;
             }
 
-            Set<String> commonWords = new HashSet<>(postWords);
+            // Find common keywords.
+            Set<String> commonWords = new TreeSet<>(postWords);
             commonWords.retainAll(interestWords);
 
-            if (!commonWords.isEmpty()) {
-
-                double score = (double) commonWords.size()
-                        / interestWords.size();
-
-                Map<String, Object> result = new LinkedHashMap<>();
-
-                result.put("agentId", agent.getId());
-                result.put("companyName", agent.getCompanyName());
-                result.put("relevanceScore",
-                        Math.round(score * 100.0) / 100.0);
-                result.put("matchedKeywords", commonWords);
-
-                matches.add(result);
+            if (commonWords.isEmpty()) {
+                continue;
             }
+
+            // Calculate interest coverage.
+            double interestCoverage =
+                    (double) commonWords.size() / interestWords.size();
+
+            // Calculate post keyword coverage.
+            double postCoverage =
+                    (double) commonWords.size() / postWords.size();
+
+            // Weighted relevance score.
+            double score =
+                    (interestCoverage * 0.70)
+                    + (postCoverage * 0.30);
+
+            Map<String, Object> result = new LinkedHashMap<>();
+
+            result.put("agentId", agent.getId());
+            result.put("companyName", agent.getCompanyName());
+
+            result.put("relevanceScore",
+                    Math.round(score * 100.0) / 100.0);
+
+            result.put("matchedKeywords", commonWords);
+
+            matches.add(result);
         }
 
+        // Rank agents from highest to lowest relevance.
         matches.sort((a, b) ->
                 Double.compare(
                         (Double) b.get("relevanceScore"),
@@ -91,12 +114,13 @@ public class MatchingService {
 
     private Set<String> extractWords(String text) {
 
-        if (text == null) {
+        if (text == null || text.isBlank()) {
             return Collections.emptySet();
         }
 
         return Arrays.stream(
-                        text.toLowerCase().split("[^a-z0-9]+"))
+                        text.toLowerCase(Locale.ROOT)
+                                .split("[^a-z0-9]+"))
                 .filter(word -> word.length() > 2)
                 .filter(word -> !STOP_WORDS.contains(word))
                 .collect(Collectors.toSet());

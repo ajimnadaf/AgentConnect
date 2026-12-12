@@ -26,6 +26,28 @@ public class AgentService {
         return agentRepository.findAll();
     }
 
+    // Search agents by company name.
+    public List<Agent> searchAgents(String company) {
+
+        if (company == null || company.isBlank()) {
+            return getAllAgents();
+        }
+
+        return agentRepository
+                .findByCompanyNameContainingIgnoreCase(company.trim());
+    }
+
+    // Filter agents by industry.
+    public List<Agent> filterAgents(String industry) {
+
+        if (industry == null || industry.isBlank()) {
+            return getAllAgents();
+        }
+
+        return agentRepository
+                .findByIndustryCategoryIgnoreCase(industry.trim());
+    }
+
     public void deleteAgent(Long id) {
 
         if (!agentRepository.existsById(id)) {

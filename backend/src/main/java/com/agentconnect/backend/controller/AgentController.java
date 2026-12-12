@@ -33,4 +33,14 @@ public class AgentController {
         agentService.deleteAgent(id);
         return "Agent deleted successfully";
     }
+
+    @GetMapping("/search")
+    public List<Agent> searchAgents(@RequestParam String company) {
+        return agentService.searchAgents(company);
+    }
+
+    @GetMapping("/filter")
+    public List<Agent> filterAgents(@RequestParam String industry) {
+        return agentService.filterAgents(industry);
+    }
 }

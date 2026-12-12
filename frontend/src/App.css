@@ -636,3 +636,123 @@ textarea::placeholder {
 footer {
   color: #8493aa;
 }
+
+.discovery-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+
+.discovery-form input,
+.discovery-form select {
+  flex: 1;
+  min-width: 180px;
+}
+
+.discovery-form button {
+  min-width: 120px;
+}
+
+@media (max-width: 600px) {
+  .discovery-form {
+    flex-direction: column;
+  }
+
+  .discovery-form button {
+    width: 100%;
+  }
+}
+
+.post-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.edit-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.delete-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .post-actions {
+    flex-direction: column;
+  }
+
+  .post-actions button {
+    width: 100%;
+  }
+}
+
+.post-card .post-actions .edit-btn,
+.post-card .post-actions .delete-btn {
+  min-width: 110px;
+  width: auto;
+  height: 48px;
+  padding: 10px 18px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.post-card .post-actions {
+  align-items: center;
+}
+
+.post-card .match-btn {
+  min-height: 48px;
+  width: auto;
+  padding: 10px 18px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.post-card .post-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.comment-agent-select {
+  min-width: 245px;
+  width: 245px;
+  height: 48px;
+  padding: 10px 12px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .comment-agent-select {
+    width: 100%;
+    min-width: 0;
+  }
+}

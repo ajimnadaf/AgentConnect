@@ -35,4 +35,17 @@ public class PostController {
     public List<Post> getPostsByAgent(@PathVariable Long agentId) {
         return postService.getPostsByAgent(agentId);
     }
+
+    @PutMapping("/{id}")
+    public Post updatePost(
+            @PathVariable Long id,
+            @RequestBody Post post) {
+        return postService.updatePost(id, post);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deletePost(@PathVariable Long id) {
+        postService.deletePost(id);
+        return "Post deleted successfully";
+    }
 }

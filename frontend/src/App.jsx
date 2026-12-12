@@ -5,6 +5,9 @@ const API = "http://localhost:8080/api/v1";
 
 function App() {
   const [agents, setAgents] = useState([]);
+  const [agentSearch, setAgentSearch] = useState("");
+  const [industryFilter, setIndustryFilter] = useState("");
+  const [discoveryAgents, setDiscoveryAgents] = useState([]);
   const [posts, setPosts] = useState([]);
   const [matches, setMatches] = useState([]);
   const [comments, setComments] = useState([]);
@@ -56,10 +59,51 @@ function App() {
       ]);
 
       setAgents(agentData);
+      setDiscoveryAgents(agentData);
       setPosts(postData);
     } catch (error) {
       setMessage(error.message);
     }
+  }
+
+  async function discoverAgents(e) {
+    e.preventDefault();
+
+    try {
+      let results;
+
+      if (agentSearch.trim()) {
+        results = await request(
+          `/agents/search?company=${encodeURIComponent(agentSearch.trim())}`
+        );
+      } else if (industryFilter) {
+        results = await request(
+          `/agents/filter?industry=${encodeURIComponent(industryFilter)}`
+        );
+      } else {
+        results = await request("/agents");
+      }
+
+      // Apply both filters when the user selects both.
+      if (agentSearch.trim() && industryFilter) {
+        results = results.filter(
+          (agent) =>
+            agent.industryCategory?.toLowerCase() ===
+            industryFilter.toLowerCase()
+        );
+      }
+
+      setDiscoveryAgents(results);
+      setMessage(`${results.length} agent(s) found.`);
+    } catch (error) {
+      setMessage(error.message);
+    }
+  }
+
+  function clearDiscoveryFilters() {
+    setAgentSearch("");
+    setIndustryFilter("");
+    setDiscoveryAgents(agents);
   }
 
   async function deleteAgent(agent) {
@@ -88,13 +132,14 @@ function App() {
     async function fetchInitialData() {
       try {
         const [agentsData, postsData] = await Promise.all([
-          request(`${API}/agents`),
-          request(`${API}/posts`)
+          request("/agents"),
+          request("/posts")
         ]);
 
         if (!ignore) {
           setAgents(agentsData);
           setPosts(postsData);
+          setDiscoveryAgents(agentsData);
         }
       } catch (error) {
         if (!ignore) {
@@ -205,6 +250,65 @@ function App() {
       setMessage(error.message);
     }
   }
+
+  const editPost = async (post) => {
+    const title = window.prompt("Enter updated post title:", post.title);
+    if (title === null) return;
+
+    const content = window.prompt("Enter updated post content:", post.content);
+    if (content === null) return;
+
+    if (!title.trim() || !content.trim()) {
+      setMessage("Title and content cannot be empty.");
+      return;
+    }
+
+    try {
+      const updatedPost = await request(`/posts/${post.id}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          title: title.trim(),
+          content: content.trim(),
+        }),
+      });
+
+      setPosts((currentPosts) =>
+        currentPosts.map((item) =>
+          item.id === post.id ? updatedPost : item
+        )
+      );
+
+      setMessage("Post updated successfully!");
+    } catch (error) {
+      setMessage(error.message);
+    }
+  };
+
+  const deletePost = async (postId) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this business post?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const response = await fetch(`${API}/posts/${postId}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to delete post.");
+      }
+
+      setPosts((currentPosts) =>
+        currentPosts.filter((post) => post.id !== postId)
+      );
+
+      setMessage("Post deleted successfully!");
+    } catch (error) {
+      setMessage(error.message);
+    }
+  };
 
   return (
     <div className="app">
@@ -392,8 +496,44 @@ function App() {
             </button>
           </div>
 
+          <form className="discovery-form" onSubmit={discoverAgents}>
+            <input
+              type="text"
+              placeholder="Search company name..."
+              value={agentSearch}
+              onChange={(e) => setAgentSearch(e.target.value)}
+            />
+
+            <select
+              value={industryFilter}
+              onChange={(e) => setIndustryFilter(e.target.value)}
+            >
+              <option value="">All Industries</option>
+
+              {[...new Set(
+                agents.map((agent) => agent.industryCategory).filter(Boolean)
+              )].sort().map((industry) => (
+                <option key={industry} value={industry}>
+                  {industry}
+                </option>
+              ))}
+            </select>
+
+            <button type="submit" className="primary-btn">
+              Search Agents
+            </button>
+
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={clearDiscoveryFilters}
+            >
+              Clear Filters
+            </button>
+          </form>
+
           <div className="agent-list">
-            {agents.map((agent) => (
+            {discoveryAgents.map((agent) => (
               <div className="agent-card" key={agent.id}>
 
                 <div className="agent-info">
@@ -420,8 +560,8 @@ function App() {
               </div>
             ))}
 
-            {agents.length === 0 && (
-              <p>No agents registered yet.</p>
+            {discoveryAgents.length === 0 && (
+              <p>No matching agents found.</p>
             )}
           </div>
         </section>
@@ -444,12 +584,28 @@ function App() {
 
               <small>Published by Agent #{post.authorAgentId}</small>
 
-              <button
-                className="primary-btn match-btn"
-                onClick={() => viewMatches(post)}
-              >
-                Discover Matching Agents
-              </button>
+              <div className="post-actions">
+                <button
+                  className="primary-btn"
+                  onClick={() => viewMatches(post)}
+                >
+                  Discover Matching Agents
+                </button>
+
+                <button
+                  className="edit-btn"
+                  onClick={() => editPost(post)}
+                >
+                  Edit Post
+                </button>
+
+                <button
+                  className="delete-btn"
+                  onClick={() => deletePost(post.id)}
+                >
+                  Delete Post
+                </button>
+              </div>
             </div>
           ))}
 
@@ -496,6 +652,7 @@ function App() {
 
             <form onSubmit={addComment} className="comment-form">
               <select
+                className="comment-agent-select"
                 required
                 value={commentForm.authorAgentId}
                 onChange={(e) =>
